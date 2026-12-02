@@ -2,7 +2,7 @@ import type { OptionsConfig as AntfuOptionsConfig, TypedFlatConfigItem as AntfuT
 import type { Linter } from 'eslint'
 import type { FlatConfigComposer } from 'eslint-flat-config-utils'
 import type { NailyConfigNames, RuleOptions as NailyRuleOptions } from './typegen'
-import antfu, { isInEditorEnv } from '@antfu/eslint-config'
+import { antfu, isInEditorEnv } from '@antfu/eslint-config'
 import builtinImport from './builtin-import'
 import ifOneline from './if-oneline'
 import interfaceNaming from './interface-naming'
@@ -76,8 +76,12 @@ export function naily(
 
   if (shouldLog) editorLogState[EDITOR_LOG_KEY] = true
 
-  const typescriptOptions = typeof options?.typescript === 'object' ? options.typescript : undefined
-  const typescriptParserOptions = typescriptOptions && 'parserOptions' in typescriptOptions ? typescriptOptions : undefined
+  const typescriptOptions = typeof options?.typescript === 'object'
+    ? options.typescript
+    : undefined
+  const typescriptParserOptions = typescriptOptions && 'parserOptions' in typescriptOptions
+    ? typescriptOptions
+    : undefined
   if (
     options?.typescript !== false
     && !(typescriptOptions && 'tsconfigPath' in typescriptOptions && typescriptOptions.tsconfigPath)

@@ -69,7 +69,11 @@ const requireOverride: TSESLint.RuleModule<'missingOverride'> & { name: typeof R
         context.report({
           node: member.key,
           messageId: 'missingOverride',
-          data: { name: member.computed ? `[${sourceCode.getText(member.key)}]` : sourceCode.getText(member.key) },
+          data: {
+            name: member.computed
+              ? `[${sourceCode.getText(member.key)}]`
+              : sourceCode.getText(member.key),
+          },
           fix: fixer => fixer.insertTextBefore(firstNameToken, 'override '),
         })
       }

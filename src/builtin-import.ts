@@ -76,7 +76,9 @@ function toNamespaceName(source: string): string {
 
   if (!name) return 'builtinModule'
 
-  return /^[a-z_$]/iu.test(name) ? name : `module${name}`
+  return /^[a-z_$]/iu.test(name)
+    ? name
+    : `module${name}`
 }
 
 function getUniqueName(
@@ -403,16 +405,24 @@ const builtinImport: JSRuleDefinition<{
                       )
 
                     if (existingDefault) {
-                      const typeKeyword = declaration.importKind === 'type' ? ' type' : ''
-                      const semicolon = sourceCode.getText(declaration).trimEnd().endsWith(';') ? ';' : ''
+                      const typeKeyword = declaration.importKind === 'type'
+                        ? ' type'
+                        : ''
+                      const semicolon = sourceCode.getText(declaration).trimEnd().endsWith(';')
+                        ? ';'
+                        : ''
                       importFixes.push(fixer.replaceText(
                         declaration,
                         `import${typeKeyword} ${existingDefault.local.name} from ${sourceCode.getText(declaration.source)}${semicolon}`,
                       ))
                     }
                     else if (declaration === targetDeclaration) {
-                      const typeKeyword = isTypeOnlyImport(namedDeclarations, namedSpecifiers) ? ' type' : ''
-                      const semicolon = sourceCode.getText(declaration).trimEnd().endsWith(';') ? ';' : ''
+                      const typeKeyword = isTypeOnlyImport(namedDeclarations, namedSpecifiers)
+                        ? ' type'
+                        : ''
+                      const semicolon = sourceCode.getText(declaration).trimEnd().endsWith(';')
+                        ? ';'
+                        : ''
                       const importClause = targetImportStyle === 'namespace-import'
                         ? `* as ${targetName}`
                         : targetName
@@ -426,7 +436,10 @@ const builtinImport: JSRuleDefinition<{
                     }
                   }
 
-                  return [...importFixes, ...referenceFixes]
+                  return [
+                    ...importFixes,
+                    ...referenceFixes,
+                  ]
                 }
               : undefined,
           })
@@ -466,7 +479,10 @@ const builtinImport: JSRuleDefinition<{
                   referenceFixes.push(...fixes)
                 }
 
-                return [fixer.replaceText(pattern, targetName), ...referenceFixes]
+                return [
+                  fixer.replaceText(pattern, targetName),
+                  ...referenceFixes,
+                ]
               }
             : undefined,
         })
