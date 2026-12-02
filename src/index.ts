@@ -6,9 +6,20 @@ import antfu, { isInEditorEnv } from '@antfu/eslint-config'
 import builtinImport from './builtin-import'
 import ifOneline from './if-oneline'
 import interfaceNaming from './interface-naming'
+import noPackageScripts from './no-package-scripts'
 import requireOverride from './require-override'
 
 const EDITOR_LOG_KEY = Symbol.for('naily-eslint-config/editor-log')
+
+const nailyPlugin = {
+  rules: {
+    [ifOneline.name]: ifOneline,
+    [builtinImport.name]: builtinImport,
+    [interfaceNaming.name]: interfaceNaming,
+    [noPackageScripts.name]: noPackageScripts,
+    [requireOverride.name]: requireOverride,
+  },
+}
 
 export interface NailyTypedFlatConfigItem extends AntfuTypedFlatConfigItem {
   rules?: Rules & Pick<NailyRuleOptions, Extract<keyof NailyRuleOptions, `naily/${string}`>>
@@ -35,16 +46,7 @@ export function naily(
     .removeRules('antfu/if-newline')
     .append({
       name: 'naily',
-      plugins: {
-        naily: {
-          rules: {
-            [ifOneline.name]: ifOneline,
-            [builtinImport.name]: builtinImport,
-            [interfaceNaming.name]: interfaceNaming,
-            [requireOverride.name]: requireOverride,
-          },
-        },
-      },
+      plugins: { naily: nailyPlugin },
       rules: {
         'naily/if-oneline': 'error',
         'naily/builtin-import': [
@@ -60,6 +62,17 @@ export function naily(
         'vue/singleline-html-element-content-newline': 'off',
       },
     })
+
+  if (options?.jsonc !== false) {
+    configComposer.append({
+      name: 'naily/package-json',
+      files: ['package.json', '**/package.json'],
+      plugins: { naily: nailyPlugin },
+      rules: {
+        'naily/no-package-scripts': 'error',
+      },
+    })
+  }
 
   if (shouldLog) editorLogState[EDITOR_LOG_KEY] = true
 
