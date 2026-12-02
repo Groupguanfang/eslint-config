@@ -27,7 +27,12 @@ When a project has `vite-plus` installed and a `vite.config.ts`, `naily/no-packa
 ```ts
 export default naily().append({
   rules: {
-    'naily/no-package-scripts': ['error', { allow: ['prepare', 'postinstall', 'husky'] }],
+    'naily/no-package-scripts': [
+      'error',
+      {
+        allow: ['prepare', 'postinstall', 'husky']
+      }
+    ],
   },
 })
 ```

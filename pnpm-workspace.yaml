@@ -1,0 +1,16 @@
+minimumReleaseAgeExcludePrune: true
+minimumReleaseAgeExclude:
+  - eslint-plugin-jsdoc@65.6.3
+  - globals@17.15.0
+
+trustPolicy: no-downgrade
+autoInstallPeers: true
+shellEmulator: true
+
+allowBuilds:
+  esbuild: true
+  pnpm: true
+
+permissions:
+  tsdown:
+    skills: false
