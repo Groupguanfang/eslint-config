@@ -1,5 +1,11 @@
 # naily-eslint-config
 
+## 0.4.0
+
+### Minor Changes
+
+- Upgrade `@antfu/eslint-config` to v10 and pnpm to 12.25.1, with TypeScript 6 + 7 support.
+
 ## 0.3.0
 
 ### Minor Changes
