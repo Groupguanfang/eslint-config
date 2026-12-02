@@ -1,7 +1,7 @@
 {
   "name": "naily-eslint-config",
   "type": "module",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "packageManager": "pnpm@12.25.1",
   "description": "Naily's ESLint config.",
   "author": "Naily Zero <zero@naily.cc> (https://naily.cc)",
